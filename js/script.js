@@ -51,7 +51,7 @@ $(document).ready(function () {
   ];
 
   const defaultResume = {
-    "resume-profile": "Third-year Computer Science and Engineering student with an 8.16 CGPA, seeking backend development and software development internships. Project experience includes backend and database work for a coffee price aggregation application, frontend and documentation contributions to a cybersecurity hackathon proposal, and an AI-assisted internship aggregation platform under development. Interested in building practical software, working with databases and strengthening backend development skills.",
+    "resume-profile": "Date of birth: 13-1-2007\nThird-year Computer Science and Engineering student with an 8.16 CGPA, seeking backend development and software development internships. Project experience includes backend and database work for a coffee price aggregation application, frontend and documentation contributions to a cybersecurity hackathon proposal, and an AI-assisted internship aggregation platform under development. Interested in building practical software, working with databases and strengthening backend development skills.",
     "resume-degree": "B.E. - Computer Science and Engineering",
     "resume-college": "Shri Madhwa Vadiraja Institute of Technology and Management",
     "resume-degree-year": "2024-2028 (Expected) | CGPA: 8.16",
