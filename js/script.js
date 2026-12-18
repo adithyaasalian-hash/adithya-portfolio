@@ -104,7 +104,11 @@ $(document).ready(function () {
 
   function loadResume() {
     const saved = localStorage.getItem("portfolio-resume");
-    const data = saved ? JSON.parse(saved) : defaultResume;
+    let savedData = {};
+    if (saved) {
+      try { savedData = JSON.parse(saved); } catch (error) { savedData = {}; }
+    }
+    const data = { ...defaultResume, ...savedData };
     resumeFields.forEach(field => $("#" + field).val(data[field] || ""));
     renderResume(data);
   }
