@@ -14,12 +14,30 @@
 </nav></header>
 <main class="container page-main">
   <div class="page-title reveal"><p class="eyebrow">MY QUALIFICATIONS</p><h1>Resume</h1><p class="lead">A snapshot of my education, skills and project work.</p></div>
-  <div class="resume-toolbar"><button class="button primary" onclick="window.print()">Print / Save as PDF</button></div>
-  <section class="content-panel resume-section reveal"><h2>Profile</h2><p>Motivated student eager to apply academic knowledge, develop practical skills and contribute to collaborative projects. Interested in continuous learning and professional growth.</p></section>
-  <section class="content-panel resume-section reveal"><h2>Education</h2><div class="resume-row"><div><h3>[Degree / Course]</h3><p>[College / Institution]</p></div><span class="muted">[Year – Present]</span></div><div class="resume-row"><div><h3>[Pre-university / Class 12]</h3><p>[Institution]</p></div><span class="muted">[Year]</span></div><div class="resume-row"><div><h3>[Class 10]</h3><p>[School]</p></div><span class="muted">[Year]</span></div></section>
-  <section class="content-panel resume-section reveal"><h2>Technical skills</h2><p class="note">Replace these examples with the technologies you actually know.</p><div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>[Programming language]</span><span>[Database]</span><span>[Tools]</span></div></section>
-  <section class="content-panel resume-section reveal"><h2>Projects</h2><div class="project-item"><h3>[Project title]</h3><p>[Write 2–3 lines explaining the problem, your solution and the technologies used.]</p></div><div class="project-item"><h3>[Second project title]</h3><p>[Add a short description of your contribution and the tools used.]</p></div></section>
-  <section class="content-panel resume-section reveal"><h2>Certifications & achievements</h2><ul class="clean-list"><li>[Certification / course name – issuing organization, year]</li><li>[Achievement / workshop / participation]</li></ul></section>
+  <div class="resume-toolbar"><button id="edit-resume" class="button secondary" type="button">Edit resume</button><button class="button primary" onclick="window.print()">Print / Save as PDF</button></div>
+  <section id="resume-editor" class="content-panel resume-section reveal" hidden>
+    <h2>Edit resume</h2>
+    <form id="resume-form">
+      <label>Profile<textarea id="resume-profile" rows="4"></textarea></label>
+      <div class="resume-form-grid">
+        <label>Degree / Course<input id="resume-degree"></label><label>College / Institution<input id="resume-college"></label><label>Degree year / status<input id="resume-degree-year"></label>
+        <label>Class 12<input id="resume-class12"></label><label>Class 12 institution<input id="resume-class12-institution"></label><label>Class 12 year / score<input id="resume-class12-year"></label>
+        <label>Class 10<input id="resume-class10"></label><label>Class 10 institution<input id="resume-class10-institution"></label><label>Class 10 year / score<input id="resume-class10-year"></label>
+      </div>
+      <label>Technical skills (comma separated)<input id="resume-skills" placeholder="HTML, CSS, JavaScript"></label>
+      <label>Project title<input id="resume-project1-title"></label><label>Project 1 description<textarea id="resume-project1-desc" rows="3"></textarea></label>
+      <label>Second project title<input id="resume-project2-title"></label><label>Project 2 description<textarea id="resume-project2-desc" rows="3"></textarea></label>
+      <label>Third project title<input id="resume-project3-title"></label><label>Project 3 description<textarea id="resume-project3-desc" rows="3"></textarea></label>
+      <label>Certifications & achievements (one per line)<textarea id="resume-certifications" rows="5" placeholder="Certification - Organization, Year&#10;Achievement or workshop"></textarea></label>
+      <div class="form-actions"><button class="button primary" type="submit">Save resume</button><button id="cancel-resume" class="button button-secondary" type="button">Cancel</button><button id="reset-resume" class="button button-secondary" type="button">Reset</button></div>
+      <p id="resume-status" class="form-note" role="status"></p>
+    </form>
+  </section>
+  <section class="content-panel resume-section reveal"><h2>Profile</h2><p id="display-resume-profile">Motivated student eager to apply academic knowledge, develop practical skills and contribute to collaborative projects. Interested in continuous learning and professional growth.</p></section>
+  <section class="content-panel resume-section reveal"><h2>Education</h2><div class="resume-row"><div><h3 id="display-resume-degree">[Degree / Course]</h3><p id="display-resume-college">[College / Institution]</p></div><span id="display-resume-degree-year" class="muted">[Year – Present]</span></div><div class="resume-row"><div><h3 id="display-resume-class12">[Pre-university / Class 12]</h3><p id="display-resume-class12-institution">[Institution]</p></div><span id="display-resume-class12-year" class="muted">[Year]</span></div><div class="resume-row"><div><h3 id="display-resume-class10">[Class 10]</h3><p id="display-resume-class10-institution">[School]</p></div><span id="display-resume-class10-year" class="muted">[Year]</span></div></section>
+  <section class="content-panel resume-section reveal"><h2>Technical skills</h2><p class="note">Your skills</p><div id="display-resume-skills" class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>[Programming language]</span><span>[Database]</span><span>[Tools]</span></div></section>
+  <section class="content-panel resume-section reveal"><h2>Projects</h2><div class="project-item"><h3 id="display-resume-project1-title">[Project title]</h3><p id="display-resume-project1-desc">[Write 2–3 lines explaining the problem, your solution and the technologies used.]</p></div><div class="project-item"><h3 id="display-resume-project2-title">[Second project title]</h3><p id="display-resume-project2-desc">[Add a short description of your contribution and the tools used.]</p></div><div class="project-item"><h3 id="display-resume-project3-title">[Third project title]</h3><p id="display-resume-project3-desc">[Add a short description of your contribution and the tools used.]</p></div></section>
+  <section class="content-panel resume-section reveal"><h2>Certifications & achievements</h2><ul id="display-resume-certifications" class="clean-list"><li>[Certification / course name – issuing organization, year]</li><li>[Achievement / workshop / participation]</li></ul></section>
   <section class="content-panel resume-section reveal"><h2>Declaration</h2><p>I hereby declare that the information provided above is true to the best of my knowledge and belief.</p><p class="signature">Adithya A Salian</p></section>
 </main>
 <footer class="footer"><div class="container footer-inner"><p>© <span class="year"></span> Adithya A Salian</p><p>Personal Resume & Bio-data Website</p></div></footer>
